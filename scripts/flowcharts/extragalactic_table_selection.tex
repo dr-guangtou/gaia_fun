@@ -1,0 +1,58 @@
+% Which Gaia DR4 tables answer an extragalactic question. Numbers from the DR4 content page and
+% Chapter 17 of the DR4 documentation, as cited on docs/extragalactic/ and docs/release/.
+\documentclass[border=6pt]{standalone}
+\input{flowchart_style}
+\begin{document}
+\begin{tikzpicture}
+  \tikzset{question/.style={decision, text width=3.7cm, minimum height=13mm},
+           answer/.style={output, text width=3.7cm, font=\footnotesize, align=flush left}}
+
+  \node[input, text width=8.4cm] (start) at (0, 0)
+    {\textbf{An extragalactic question}\\ Which kind of object is studied?};
+
+  \node[question] (question_quasar) at (-8.6, -2.3) {\textbf{Quasars and AGN}};
+  \node[question] (question_galaxy) at (-4.3, -2.3) {\textbf{Unresolved galaxies}};
+  \node[question] (question_compact) at (0, -2.3)
+    {\textbf{Compact objects}\\ UCDs, distant clusters};
+  \node[question] (question_local) at (4.3, -2.3) {\textbf{Local Group}\\ LMC, SMC, M31, M33};
+  \node[question] (question_lens) at (8.6, -2.3) {\textbf{Lensed quasars}};
+
+  \node[answer, anchor=north] (answer_quasar) at (-8.6, -3.6)
+    {Candidates: \texttt{qso\_candidates},\\ 5\,370\,820 rows\\[2pt]
+     Purer query: 2\,919\,816\\[2pt]
+     Reference frame: \texttt{gaia\_crf4},\\ 4\,196\,349 rows\\[2pt]
+     Variability: \texttt{vari\_agn},\\ 1\,966\,371 rows};
+  \node[answer, anchor=north] (answer_galaxy) at (-4.3, -3.6)
+    {Candidates: \texttt{galaxy\_candidates},\\ 8\,120\,093 rows\\[2pt]
+     Purer query: 6\,967\,282\\[2pt]
+     Surface brightness fits:\\ 3\,412\,904 galaxies\\[2pt]
+     Redshifts from UGC};
+  \node[answer, anchor=north] (answer_compact) at (0, -3.6)
+    {Main table: \texttt{gaia\_source}\\[2pt]
+     Extension flag: \texttt{sea\_env\_flag}\\ in \texttt{all\_source\_flags}\\[2pt]
+     Fit statistics:\\ \texttt{astrometric\_gof\_al},\\ \texttt{ipd\_frac\_high\_gof}\\[2pt]
+     Flux ratio (BP+RP)/G,\\ computed by the user};
+  \node[answer, anchor=north] (answer_local) at (4.3, -3.6)
+    {Members: \texttt{lmc\_smc\_members},\\ \texttt{m31\_m33\_members}\\
+     (performance verification)\\[2pt]
+     Dense fields:\\ \texttt{crowded\_field\_source}};
+  \node[answer, anchor=north] (answer_lens) at (8.6, -3.6)
+    {Search tables: \texttt{grav\_lens\_*}\\ (seven tables)\\[2pt]
+     Spectra of components:\\ GravLens mean BP/RP\\ spectra (DataLink)};
+
+  \node[caution, text width=20.6cm, anchor=north] (caution) at (0, -8.2)
+    {\textbf{Before any selection}\\
+     Read the known issues $\cdot$ check the \texttt{*\_origin} columns $\cdot$
+     add +0.0036\,mag to G and +0.0060\,mag to $G_{\rm BP}$ $\cdot$
+     quasars and galaxies selected by structure have corrected parallaxes biased negative,
+     typically by 100\,$\mu$as or more};
+
+  \draw[line width=0.7pt, draw=black!70] (start.south) -- ++(0, -0.45) coordinate (bus);
+  \foreach \name in {quasar, galaxy, compact, local, lens}
+    \draw[flow] (bus) -| (question_\name.north);
+  \foreach \name in {quasar, galaxy, compact, local, lens} {
+    \draw[flow] (question_\name.south) -- (answer_\name.north);
+    \draw[cautionflow] (answer_\name.south) -- (answer_\name.south |- caution.north);
+  }
+\end{tikzpicture}
+\end{document}

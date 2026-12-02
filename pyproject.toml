@@ -1,0 +1,25 @@
+[project]
+name = "gaia_fun"
+version = "0.1.0"
+description = "A knowledge base for using Gaia Data Release 4, with an extragalactic emphasis"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = "MIT"
+dependencies = []
+
+[dependency-groups]
+docs = ["furo", "myst-parser", "sphinx", "sphinx-design"]
+dev = ["pre-commit", "ruff"]
+
+[tool.uv]
+package = false
+default-groups = ["docs", "dev"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["docs/_static", "docs/_build"]
+force-exclude = true
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "N"]

@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "docs_site",
+      "runtimeExecutable": "uv",
+      "runtimeArgs": ["run", "--locked", "python", "-m", "http.server", "8791", "--bind", "127.0.0.1", "--directory", "docs/_build/html"],
+      "port": 8791
+    }
+  ]
+}
