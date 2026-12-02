@@ -1,0 +1,63 @@
+% The CU4 surface brightness profile pipeline of Gaia DR4 (Ducourant et al. 2026, A&A, 10.1051/0004-6361/202661858).
+\documentclass[border=6pt]{standalone}
+\input{flowchart_style}
+\begin{document}
+\begin{tikzpicture}[node distance=5mm]
+  \tikzset{main/.style={process, text width=9.2cm, minimum height=10mm},
+           side/.style={text width=5.2cm}}
+
+  % Inputs
+  \node[input, text width=6.0cm] (galaxy_list)
+    {\textbf{Galaxy input list}: 6\,622\,629\\ HDBSCAN + RBF SVM on Gaia DR3\\ and AllWISE, galaxy score $>98\%$\\
+     \texttt{galaxy\_morphology\_input\_list}};
+  \node[input, text width=6.0cm, right=6mm of galaxy_list] (quasar_list)
+    {\textbf{Quasar input list}: 4\,580\,317\\ AllWISE, DESI EDR, Gaia--unWISE,\\ Milliquas, Quaia, VST ATLAS, CRF3\\
+     \texttt{qso\_morphology\_input\_list}};
+
+  % Filtering
+  \node[main, below=8mm of $(galaxy_list.south)!0.5!(quasar_list.south)$] (filter)
+    {\textbf{Source filtering} (Sect.~3.3)\\ $\ge 20$ transits and $\ge 80\%$ surface coverage over scan angles\\
+     Quasars only: point-like sources removed by the SM/AF flux\\ and position-moment cuts, Eq.~(1)};
+  \node[note, below=1mm of filter] (counts)
+    {Kept: 3\,412\,904 galaxies (52\%), 350\,108 quasars (15\%)};
+
+  % Pre-treatment
+  \node[main, below=5mm of counts] (pretreat)
+    {\textbf{Pre-treatment of the windows} (Sect.~2)\\ SM flux offsets removed (VPU change at OBMT 3750.56 rev)\\
+     Flux limits; spline resampling; re-centring on LPCs\\ Nine AF windows $\rightarrow$ one median-AF window; SM binned to 1D};
+
+  % Radon
+  \node[main, below=of pretreat] (radon)
+    {\textbf{Radon transform}: 1D windows stacked by scan angle\\ into sinograms (one per window type)};
+
+  % Two phases
+  \node[main, below=of radon] (phase_one)
+    {\textbf{Phase 1, global exploration}\\ Random sampling within the prior bounds (Table~1)\\
+     2 sinograms (median AF, SM); 58.9\,mas model pixels};
+  \node[main, below=of phase_one] (phase_two)
+    {\textbf{Phase 2, local refinement} (new in DR4)\\ Newton-type least squares on 10 sinograms (AF1--9, SM)\\
+     14.7\,mas model pixels; errors from the covariance matrix};
+
+  % Models on the right
+  \node[caution, side, right=7mm of phase_one] (models)
+    {\textbf{Models, no PSF convolution}\\ Galaxies: Sérsic; de Vaucouleurs;\\ bulge + exponential disc (new)\\
+     Quasars: exponential nucleus\\ ($r_d=32.65$\,mas) + Sérsic host};
+  \draw[cautionflow] (models.west) -- (phase_one.east);
+  \draw[cautionflow] (models.south) |- (phase_two.east);
+
+  % Post-processing and outputs
+  \node[main, below=of phase_two] (post)
+    {\textbf{Post-processing} (Sect.~5)\\ Quality flags; unconverged fits set to NaN;\\ genuine host versus residual background};
+  \node[output, text width=4.4cm, below left=8mm and -42mm of post] (galaxy_output)
+    {\texttt{galaxy\_candidates}\\ 3\,412\,904 galaxies\\ de Vaucouleurs 100\%,\\ Sérsic 84\%, bulge+disc 78\%};
+  \node[output, text width=4.4cm, below right=8mm and -42mm of post] (quasar_output)
+    {\texttt{qso\_candidates}\\ 167\,880 quasar hosts\\ \texttt{host\_galaxy\_detected},\\ \texttt{host\_galaxy\_flag}};
+
+  \draw[flow] (galaxy_list.south) -- (galaxy_list.south |- filter.north);
+  \draw[flow] (quasar_list.south) -- (quasar_list.south |- filter.north);
+  \foreach \a/\b in {counts/pretreat, pretreat/radon, radon/phase_one, phase_one/phase_two, phase_two/post}
+    \draw[flow] (\a) -- (\b);
+  \draw[flow] (post.south) ++(-1.8,0) -- (galaxy_output.north);
+  \draw[flow] (post.south) ++(1.8,0) -- (quasar_output.north);
+\end{tikzpicture}
+\end{document}

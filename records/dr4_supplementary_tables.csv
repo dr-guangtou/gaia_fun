@@ -1,0 +1,29 @@
+# Source: https://www.cosmos.esa.int/web/gaia/dr4 (retrieved 2026-12-02)
+section,table_name,description,access,comments
+Performance verification,lmc_smc_members,Gaia Data Release 4: From the Magellanic Clouds to M31 and M33,TAP,
+Performance verification,m31_m33_members,Gaia Data Release 4: From the Magellanic Clouds to M31 and M33,TAP,
+Performance verification,gbms,Gaia Data Release 4: The bottom of the main sequence,TAP,
+Performance verification,gbms_multiples,Gaia Data Release 4: The bottom of the main sequence,TAP,
+Performance verification,gbms_selection_function,Gaia Data Release 4: The bottom of the main sequence,TAP,
+Performance verification,cluster_members,"Gaia Data Release 4: Star Clusters: Detection, dynamics, and stellar variability",TAP,Expected in 2027
+Performance verification,cluster_means,"Gaia Data Release 4: Star Clusters: Detection, dynamics, and stellar variability",TAP,Expected in 2027
+Performance verification,epoch_photometry_time_delays,Gaia Data Release 4: Time delays in lensed quasars,TAP,Expected in 2027
+Performance verification,bh_two_body_orbit,Gaia Data Release 4: Dormant black holes discovered in binaries,TAP,
+Performance verification,nearest_stars_dynamics,Gaia Data Release 4: High accuracy dynamics of the nearest stars,TAP,
+Performance verification,resolved_pair_orbit,Gaia Data Release 4: The mass-luminosity relation,TAP,
+Performance verification,nss_orbital_alternative_validation_criteria_k1_a0,Gaia Data Release 4: Exploring the Brown Dwarf Desert and the Architectures of Multiple Systems from Stellar Companions down to Giant Planets,TAP,
+Performance verification,nss_orbital_alternative_validation_criteria_k1_a23,Gaia Data Release 4: Exploring the Brown Dwarf Desert and the Architectures of Multiple Systems from Stellar Companions down to Giant Planets,TAP,
+Performance verification,nss_orbital_alternative_validation_criteria_k2_a0,Gaia Data Release 4: Exploring the Brown Dwarf Desert and the Architectures of Multiple Systems from Stellar Companions down to Giant Planets,TAP,
+Performance verification,astrometric_satellite_detections,Gaia Data Release 4: Dynamical and physical properties of small bodies from epoch astrometry,TAP,
+Performance verification,astrometric_satellite_phys_model,Gaia Data Release 4: Dynamical and physical properties of small bodies from epoch astrometry,TAP,
+Performance verification,onboard_sso_af_detection,Gaia Data Release 4: Dynamical and physical properties of small bodies from epoch astrometry,TAP,
+Performance verification,asteroid_family_proper_elements,Gaia Data Release 4: Asteroid families as seen by Gaia,TAP,
+Performance verification,gaia_exoplanet_candidates,Gaia Data Release 4: The Exoplanet Candidate Catalogue,TAP,
+Performance verification,rv_combined_orbital_solutions,Gaia Data Release 4: The Exoplanet Candidate Catalogue,TAP,
+Performance verification,rv_constrained_multiple_systems,Gaia Data Release 4: The Exoplanet Candidate Catalogue,TAP,
+Performance verification,rv_constrained_single_systems,Gaia Data Release 4: The Exoplanet Candidate Catalogue,TAP,
+Non-single star,nss_acceleration_astro_supp,Bright source solutions of astrometric NSS pipelines,TAP,Same datamodel as original table.
+Non-single star,nss_masses_supp,Bright source solutions of astrometric NSS pipelines,TAP,Same datamodel as original table.
+Non-single star,nss_multiple_orbits_supp,Bright source solutions of astrometric NSS pipelines,TAP,Same datamodel as original table.
+Non-single star,nss_resolved_pair_supp,Bright source solutions of astrometric NSS pipelines,TAP,Same datamodel as original table.
+Non-single star,nss_two_body_orbit_supp,Bright source solutions of astrometric NSS pipelines,TAP,Same datamodel as original table.

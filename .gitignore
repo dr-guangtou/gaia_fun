@@ -221,3 +221,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# gaia_fun: no papers, catalogues or archive downloads in the repository
+*.pdf
+*.fits
+*.fits.gz
+*.vot
+*.parquet
+*.h5
+*.hdf5
+.ruff_cache/
